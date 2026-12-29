@@ -71,3 +71,9 @@ function enableDoubleTapDragZoom(map) {
   L.DomEvent.on(container, events);
   map.once("unload", () => L.DomEvent.off(container, events));
 }
+
+L.Map.addInitHook(function () {
+  if (this.getContainer().id !== "mapid") return;
+  this.options.zoomSnap = 0;
+  enableDoubleTapDragZoom(this);
+});
